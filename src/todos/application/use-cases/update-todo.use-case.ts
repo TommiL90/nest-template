@@ -13,7 +13,8 @@ export class UpdateTodoUseCase {
   ) {}
 
   async execute(id: string, updateTodoDto: UpdateTodoDto): Promise<Todo> {
-    await this.getTodoUseCase.execute(id)
-    return await this.todoRepository.update(id, updateTodoDto)
+    const todo = await this.getTodoUseCase.execute(id)
+    todo.update(updateTodoDto)
+    return await this.todoRepository.update(id, todo)
   }
 }

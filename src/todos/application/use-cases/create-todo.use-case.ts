@@ -11,13 +11,12 @@ export class CreateTodoUseCase {
   ) {}
 
   async execute(createTodoDto: CreateTodoDto): Promise<Todo> {
-    const todo = new Todo(
-      Math.random().toString(36).substring(2, 9),
-      createTodoDto.title,
-      createTodoDto.description,
-      false,
-      new Date(),
-    )
+    const todo = Todo.create({
+      title: createTodoDto.title,
+      description: createTodoDto.description,
+      isCompleted: false,
+      createdAt: new Date(),
+    })
     return await this.todoRepository.save(todo)
   }
 }

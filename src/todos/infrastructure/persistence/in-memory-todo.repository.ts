@@ -11,7 +11,7 @@ export class InMemoryTodoRepository implements ITodoRepository {
   }
 
   async findOne(id: string): Promise<Todo | null> {
-    return this.todos.find((t) => t.id === id) || null
+    return this.todos.find((t) => t.id.toValue() === id) || null
   }
 
   async save(todo: Todo): Promise<Todo> {
@@ -19,13 +19,13 @@ export class InMemoryTodoRepository implements ITodoRepository {
     return todo
   }
 
-  async update(id: string, updateData: Partial<Todo>): Promise<Todo> {
-    const index = this.todos.findIndex((t) => t.id === id)
-    this.todos[index] = { ...this.todos[index], ...updateData }
-    return this.todos[index]
+  async update(id: string, todo: Todo): Promise<Todo> {
+    const index = this.todos.findIndex((t) => t.id.toValue() === id)
+    this.todos[index] = todo
+    return todo
   }
 
   async delete(id: string): Promise<void> {
-    this.todos = this.todos.filter((t) => t.id !== id)
+    this.todos = this.todos.filter((t) => t.id.toValue() !== id)
   }
 }
