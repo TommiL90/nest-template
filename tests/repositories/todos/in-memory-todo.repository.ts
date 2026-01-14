@@ -4,28 +4,45 @@ import { ITodoRepository } from '@/todos/domain/repositories/todo.repository.int
 
 @Injectable()
 export class InMemoryTodoRepository implements ITodoRepository {
-  private todos: Todo[] = []
+  public items: Todo[] = []
 
   async findAll(): Promise<Todo[]> {
-    return this.todos
+    return this.items
   }
 
   async findOne(id: string): Promise<Todo | null> {
-    return this.todos.find((t) => t.id.toValue() === id) || null
+    return this.items.find((t) => t.id.toValue() === id) || null
   }
 
   async save(todo: Todo): Promise<Todo> {
-    this.todos.push(todo)
+    const index = this.items.findIndex((item) => item.id.equals(todo.id))
+
+    if (index === -1) {
+      this.items.push(todo)
+    } else {
+      this.items[index] = todo
+    }
+
     return todo
   }
 
   async update(id: string, todo: Todo): Promise<Todo> {
-    const index = this.todos.findIndex((t) => t.id.toValue() === id)
-    this.todos[index] = todo
+    const index = this.items.findIndex((item) => item.id.toValue() === id)
+
+    if (index === -1) {
+      this.items.push(todo)
+    } else {
+      this.items[index] = todo
+    }
+
     return todo
   }
 
   async delete(id: string): Promise<void> {
-    this.todos = this.todos.filter((t) => t.id.toValue() !== id)
+    const index = this.items.findIndex((item) => item.id.toValue() === id)
+
+    if (index !== -1) {
+      this.items.splice(index, 1)
+    }
   }
 }
