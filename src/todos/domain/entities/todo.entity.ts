@@ -39,27 +39,25 @@ export class Todo extends Entity<TodoProps> {
   /**
    * Marca la tarea como completada
    */
-  private complete(): void {
-    if (!this.props.isCompleted) {
-      this.props.isCompleted = true
-      this.touch()
-    }
+  private complete(): boolean {
+    if (this.props.isCompleted) return false
+    this.props.isCompleted = true
+    return true
   }
 
   /**
    * Marca la tarea como no completada
    */
-  private uncomplete(): void {
-    if (this.props.isCompleted) {
-      this.props.isCompleted = false
-      this.touch()
-    }
+  private uncomplete(): boolean {
+    if (!this.props.isCompleted) return false
+    this.props.isCompleted = false
+    return true
   }
 
   /**
    * Actualiza el título de la tarea con validación
    */
-  private updateTitle(title: string): void {
+  private updateTitle(title: string): boolean {
     if (this.props.isCompleted) {
       throw new DomainRuleViolationError(
         'No se puede editar una tarea completada. Reábrela primero.',
@@ -68,32 +66,32 @@ export class Todo extends Entity<TodoProps> {
     if (!title || title.trim().length === 0) {
       throw new Error('Title cannot be empty')
     }
-    this.props.title = title.trim()
-    this.touch()
+    const next = title.trim()
+    if (this.props.title === next) return false
+    this.props.title = next
+    return true
   }
 
   /**
    * Actualiza la descripción de la tarea
    */
-  private updateDescription(description?: string): void {
+  private updateDescription(description?: string): boolean {
     if (this.props.isCompleted) {
       throw new DomainRuleViolationError(
         'No se puede editar una tarea completada. Reábrela primero.',
       )
     }
-    this.props.description = description?.trim() || undefined
-    this.touch()
+    const next = description?.trim() || undefined
+    if (this.props.description === next) return false
+    this.props.description = next
+    return true
   }
 
   /**
    * Actualiza el estado de completado de la tarea
    */
-  private updateCompletionStatus(isCompleted: boolean): void {
-    if (isCompleted) {
-      this.complete()
-    } else {
-      this.uncomplete()
-    }
+  private updateCompletionStatus(isCompleted: boolean): boolean {
+    return isCompleted ? this.complete() : this.uncomplete()
   }
 
   /**
@@ -104,22 +102,28 @@ export class Todo extends Entity<TodoProps> {
     description: string | undefined,
     isCompleted: boolean | undefined,
   ): void {
+    let changed = false
+
     // Para PATCH:
     // - permitir "reabrir" (isCompleted=false) y luego editar en la misma request
     // - bloquear edición de title/description si sigue completada
     if (isCompleted !== undefined && isCompleted === false) {
-      this.updateCompletionStatus(false)
+      changed = this.updateCompletionStatus(false) || changed
     }
 
     if (title !== undefined) {
-      this.updateTitle(title)
+      changed = this.updateTitle(title) || changed
     }
     if (description !== undefined) {
-      this.updateDescription(description)
+      changed = this.updateDescription(description) || changed
     }
 
     if (isCompleted !== undefined && isCompleted === true) {
-      this.updateCompletionStatus(true)
+      changed = this.updateCompletionStatus(true) || changed
+    }
+
+    if (changed) {
+      this.touch()
     }
   }
 
@@ -139,8 +143,8 @@ export class Todo extends Entity<TodoProps> {
         title: props.title.trim(),
         description: props.description?.trim(),
         isCompleted: props.isCompleted ?? false,
-        createdAt: now, // Siempre usar fecha actual al crear
-        updatedAt: undefined, // No setear al crear, solo cuando hay cambios
+        createdAt: now,
+        updatedAt: undefined,
       },
       id?.toString(),
     )
