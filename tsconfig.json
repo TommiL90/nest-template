@@ -17,6 +17,7 @@
     "paths": {
       "@/*": ["src/*"]
     },
+    "types": ["vitest/globals"],
     "incremental": true,
     "skipLibCheck": true,
     "strictNullChecks": true,
@@ -24,5 +25,6 @@
     "noImplicitAny": false,
     "strictBindCallApply": false,
     "noFallthroughCasesInSwitch": false
-  }
+  },
+  "exclude": ["node_modules", "dist"]
 }
