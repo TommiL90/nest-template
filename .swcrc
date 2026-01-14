@@ -1,5 +1,5 @@
 {
-  "$schema": "https://swc.rs/schema.json",
+  "$schema": "https://json.schemastore.org/swcrc",
   "sourceMaps": true,
   "jsc": {
     "parser": {
@@ -13,12 +13,18 @@
     },
     "baseUrl": "./",
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": [
+        "src/*"
+      ],
+      "@/tests/*": [
+        "tests/*"
+      ]
     },
-    "target": "es2022"
+    "target": "esnext"
   },
   "module": {
-    "type": "commonjs"
+    "type": "es6",
+    "resolveFully": true
   },
   "minify": false
 }
