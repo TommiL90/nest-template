@@ -16,13 +16,13 @@ export class UpdateTodoUseCase {
     const todo = await this.getTodoUseCase.execute(id)
 
     if (updateTodoDto.title !== undefined) {
-      todo.title = updateTodoDto.title
+      todo.updateTitle(updateTodoDto.title)
     }
     if (updateTodoDto.description !== undefined) {
-      todo.description = updateTodoDto.description
+      todo.updateDescription(updateTodoDto.description)
     }
     if (updateTodoDto.isCompleted !== undefined) {
-      todo.isCompleted = updateTodoDto.isCompleted
+      todo.updateCompletionStatus(updateTodoDto.isCompleted)
     }
 
     return await this.todoRepository.update(id, todo)

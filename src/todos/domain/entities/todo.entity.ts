@@ -15,27 +15,12 @@ export class Todo extends Entity<TodoProps> {
     return this.props.title
   }
 
-  set title(title: string) {
-    this.props.title = title
-    this.touch()
-  }
-
   get description(): string | undefined {
     return this.props.description
   }
 
-  set description(description: string | undefined) {
-    this.props.description = description
-    this.touch()
-  }
-
   get isCompleted(): boolean {
     return this.props.isCompleted
-  }
-
-  set isCompleted(isCompleted: boolean) {
-    this.props.isCompleted = isCompleted
-    this.touch()
   }
 
   get createdAt(): Date {
@@ -50,18 +35,76 @@ export class Todo extends Entity<TodoProps> {
     this.props.updatedAt = new Date()
   }
 
+  /**
+   * Marca la tarea como completada
+   */
+  complete(): void {
+    if (!this.props.isCompleted) {
+      this.props.isCompleted = true
+      this.touch()
+    }
+  }
+
+  /**
+   * Marca la tarea como no completada
+   */
+  uncomplete(): void {
+    if (this.props.isCompleted) {
+      this.props.isCompleted = false
+      this.touch()
+    }
+  }
+
+  /**
+   * Actualiza el título de la tarea con validación
+   */
+  updateTitle(title: string): void {
+    if (!title || title.trim().length === 0) {
+      throw new Error('Title cannot be empty')
+    }
+    this.props.title = title.trim()
+    this.touch()
+  }
+
+  /**
+   * Actualiza la descripción de la tarea
+   */
+  updateDescription(description?: string): void {
+    this.props.description = description?.trim() || undefined
+    this.touch()
+  }
+
+  /**
+   * Actualiza el estado de completado de la tarea
+   */
+  updateCompletionStatus(isCompleted: boolean): void {
+    if (isCompleted) {
+      this.complete()
+    } else {
+      this.uncomplete()
+    }
+  }
+
   static create(
-    props: Optional<TodoProps, 'createdAt' | 'isCompleted'>,
+    props: Optional<TodoProps, 'createdAt' | 'isCompleted' | 'updatedAt'>,
     id?: UniqueEntityId,
   ): Todo {
+    // Validar título
+    if (!props.title || props.title.trim().length === 0) {
+      throw new Error('Title is required and cannot be empty')
+    }
+
+    const now = new Date()
     const todo = new Todo(
       {
         ...props,
+        title: props.title.trim(),
+        description: props.description?.trim(),
         isCompleted: props.isCompleted ?? false,
-        createdAt: props.createdAt ?? new Date(),
-        updatedAt: props.updatedAt ?? new Date(),
+        createdAt: now, // Siempre usar fecha actual al crear
+        updatedAt: undefined, // No setear al crear, solo cuando hay cambios
       },
-      id?.toString(), // Pasamos el string al constructor de Entity
+      id?.toString(),
     )
 
     return todo
