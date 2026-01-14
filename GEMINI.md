@@ -2,12 +2,13 @@
 
 ## Project Overview
 
-This is a **NestJS** starter template, providing a foundation for building scalable and efficient server-side applications with Node.js and TypeScript. It uses the standard NestJS modular architecture.
+This is a **NestJS** starter template, providing a foundation for building scalable and efficient server-side applications with Node.js and TypeScript. It uses the standard NestJS modular architecture and is configured to use **Fastify** as the underlying HTTP server for better performance.
 
 ### Key Technologies
-- **Framework:** [NestJS](https://nestjs.com/) (v11)
+- **Framework:** [NestJS](https://nestjs.com/) (v11) with **Fastify**
 - **Language:** [TypeScript](https://www.typescriptlang.org/) (ES2023)
 - **Compiler:** [SWC](https://swc.rs/) (Speedy Web Compiler)
+- **Runtime (Dev):** [tsx](https://tsx.is/)
 - **Package Manager:** [pnpm](https://pnpm.io/)
 - **Testing:** [Jest](https://jestjs.io/) (with `@swc/jest`) & [Supertest](https://github.com/visionmedia/supertest)
 - **Linting & Formatting:** [Biome](https://biomejs.dev/)
