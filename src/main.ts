@@ -4,6 +4,7 @@ import {
   FastifyAdapter,
   NestFastifyApplication,
 } from '@nestjs/platform-fastify'
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger'
 import { AppModule } from './app.module'
 
 async function bootstrap() {
@@ -20,6 +21,16 @@ async function bootstrap() {
       transformOptions: { groups: ['transform'] },
     }),
   )
+
+  const config = new DocumentBuilder()
+    .setTitle('Nest Template API')
+    .setDescription('Documentación de la API')
+    .setVersion('1.0')
+    .addTag('app', 'Endpoints generales de la aplicación')
+    .addTag('todos', 'Gestión de tareas (todos)')
+    .build()
+  const document = SwaggerModule.createDocument(app, config)
+  SwaggerModule.setup('api/docs', app, document)
 
   const port = process.env.PORT ?? 3000
   await app.listen(port, '0.0.0.0')
