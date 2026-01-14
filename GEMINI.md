@@ -7,8 +7,9 @@ This is a **NestJS** starter template, providing a foundation for building scala
 ### Key Technologies
 - **Framework:** [NestJS](https://nestjs.com/) (v11)
 - **Language:** [TypeScript](https://www.typescriptlang.org/) (ES2023)
+- **Compiler:** [SWC](https://swc.rs/) (Speedy Web Compiler)
 - **Package Manager:** [pnpm](https://pnpm.io/)
-- **Testing:** [Jest](https://jestjs.io/) & [Supertest](https://github.com/visionmedia/supertest)
+- **Testing:** [Jest](https://jestjs.io/) (with `@swc/jest`) & [Supertest](https://github.com/visionmedia/supertest)
 - **Linting & Formatting:** [Biome](https://biomejs.dev/)
 
 ## Building and Running
@@ -20,7 +21,7 @@ pnpm install
 
 ### Development
 ```bash
-# Start in watch mode
+# Start in watch mode (uses SWC)
 pnpm run start:dev
 
 # Start in debug mode
@@ -29,7 +30,7 @@ pnpm run start:debug
 
 ### Production
 ```bash
-# Build the project
+# Build the project (uses SWC)
 pnpm run build
 
 # Run the production build
@@ -38,10 +39,10 @@ pnpm run start:prod
 
 ### Testing
 ```bash
-# Run unit tests
+# Run unit tests (uses @swc/jest)
 pnpm run test
 
-# Run e2e tests
+# Run e2e tests (uses @swc/jest)
 pnpm run test:e2e
 
 # Run tests with coverage
@@ -72,9 +73,11 @@ pnpm run format
 ### Coding Style
 - **Naming Conventions:** Files should follow the NestJS naming convention (e.g., `name.controller.ts`, `name.service.ts`, `name.module.ts`).
 - **TypeScript:** Uses `strictNullChecks` and `nodenext` module resolution.
+- **Compiler:** SWC is configured in `nest-cli.json` as the default builder with type checking enabled. Configuration is in `.swcrc`.
 - **Linting & Formatting:** Biome is used for consistent code style, linting, and import organization. Configuration can be found in `biome.json`.
 - **Semicolons:** Not used (except where necessary).
 - **Quotes:** Single quotes for strings.
+
 
 
 ### Testing Practices
