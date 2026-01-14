@@ -10,7 +10,7 @@ This is a **NestJS** starter template, providing a foundation for building scala
 - **Compiler:** [SWC](https://swc.rs/) (Speedy Web Compiler)
 - **Runtime (Dev):** [tsx](https://tsx.is/)
 - **Package Manager:** [pnpm](https://pnpm.io/)
-- **Testing:** [Jest](https://jestjs.io/) (with `@swc/jest`) & [Supertest](https://github.com/visionmedia/supertest)
+- **Testing:** [Vitest](https://vitest.dev/) & [Supertest](https://github.com/visionmedia/supertest)
 - **Linting & Formatting:** [Biome](https://biomejs.dev/)
 
 ## Building and Running
@@ -40,10 +40,10 @@ pnpm run start:prod
 
 ### Testing
 ```bash
-# Run unit tests (uses @swc/jest)
+# Run unit tests (Vitest)
 pnpm run test
 
-# Run e2e tests (uses @swc/jest)
+# Run e2e tests (Vitest)
 pnpm run test:e2e
 
 # Run tests with coverage
@@ -73,7 +73,7 @@ pnpm run format
 
 ### Coding Style
 - **Naming Conventions:** Files should follow the NestJS naming convention (e.g., `name.controller.ts`, `name.service.ts`, `name.module.ts`).
-- **TypeScript:** Uses `strictNullChecks` and `nodenext` module resolution.
+- **TypeScript:** Uses `strictNullChecks`, `commonjs` modules, and `node` module resolution.
 - **Compiler:** SWC is configured in `nest-cli.json` as the default builder with type checking enabled. Configuration is in `.swcrc`.
 - **Linting & Formatting:** Biome is used for consistent code style, linting, and import organization. Configuration can be found in `biome.json`.
 - **Semicolons:** Not used (except where necessary).

@@ -1,11 +1,9 @@
-import { AppModule } from '@/app.module.js'
 import {
   FastifyAdapter,
   NestFastifyApplication,
 } from '@nestjs/platform-fastify'
 import { Test, TestingModule } from '@nestjs/testing'
-import request from 'supertest'
-
+import { AppModule } from '@/app.module'
 
 describe('AppController (e2e)', () => {
   let app: NestFastifyApplication
@@ -22,11 +20,15 @@ describe('AppController (e2e)', () => {
     await app.getHttpAdapter().getInstance().ready()
   })
 
-  it('/ (GET)', () => {
-    return request(app.getHttpServer())
-      .get('/')
-      .expect(200)
-      .expect('Hello World!')
+  it('/ (GET)', async () => {
+    const fastify = app.getHttpAdapter().getInstance()
+    const response = await fastify.inject({
+      method: 'GET',
+      url: '/',
+    })
+
+    expect(response.statusCode).toBe(200)
+    expect(response.body).toBe('Hello World!')
   })
 
   afterAll(async () => {
