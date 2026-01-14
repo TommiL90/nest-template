@@ -85,6 +85,26 @@ export class Todo extends Entity<TodoProps> {
     }
   }
 
+  /**
+   * Actualiza la tarea aplicando solo los campos definidos (útil para PATCH)
+   */
+  update(
+    title: string | undefined,
+    description: string | undefined,
+    isCompleted: boolean | undefined,
+  ): void {
+    // Para PATCH: solo aplicar cambios cuando el campo venga definido
+    if (title !== undefined) {
+      this.updateTitle(title)
+    }
+    if (description !== undefined) {
+      this.updateDescription(description)
+    }
+    if (isCompleted !== undefined) {
+      this.updateCompletionStatus(isCompleted)
+    }
+  }
+
   static create(
     props: Optional<TodoProps, 'createdAt' | 'isCompleted' | 'updatedAt'>,
     id?: UniqueEntityId,

@@ -15,15 +15,11 @@ export class UpdateTodoUseCase {
   async execute(id: string, updateTodoDto: UpdateTodoDto): Promise<Todo> {
     const todo = await this.getTodoUseCase.execute(id)
 
-    if (updateTodoDto.title !== undefined) {
-      todo.updateTitle(updateTodoDto.title)
-    }
-    if (updateTodoDto.description !== undefined) {
-      todo.updateDescription(updateTodoDto.description)
-    }
-    if (updateTodoDto.isCompleted !== undefined) {
-      todo.updateCompletionStatus(updateTodoDto.isCompleted)
-    }
+    todo.update(
+      updateTodoDto.title,
+      updateTodoDto.description,
+      updateTodoDto.isCompleted,
+    )
 
     return await this.todoRepository.update(id, todo)
   }

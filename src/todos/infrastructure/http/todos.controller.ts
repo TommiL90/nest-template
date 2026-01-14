@@ -63,7 +63,7 @@ export class TodosController {
   }
 
   @Patch(':id')
-  @ApiOperation({ summary: 'Actualizar una tarea' })
+  @ApiOperation({ summary: 'Actualizar parcialmente una tarea' })
   @ApiParam({ name: 'id', description: 'ID de la tarea' })
   @ApiBody({ type: UpdateTodoDto })
   @ApiOkResponse({ description: 'Tarea actualizada exitosamente' })
