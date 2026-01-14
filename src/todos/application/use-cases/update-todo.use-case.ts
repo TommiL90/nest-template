@@ -1,5 +1,4 @@
-import { BadRequestException, Inject, Injectable } from '@nestjs/common'
-import { DomainRuleViolationError } from '@/shared/domain/errors/domain-rule-violation.error'
+import { Inject, Injectable } from '@nestjs/common'
 import { Todo } from '../../domain/entities/todo.entity'
 import { ITodoRepository } from '../../domain/repositories/todo.repository.interface'
 import { UpdateTodoDto } from '../../dto/update-todo.dto'
@@ -16,18 +15,11 @@ export class UpdateTodoUseCase {
   async execute(id: string, updateTodoDto: UpdateTodoDto): Promise<Todo> {
     const todo = await this.getTodoUseCase.execute(id)
 
-    try {
-      todo.update(
-        updateTodoDto.title,
-        updateTodoDto.description,
-        updateTodoDto.isCompleted,
-      )
-    } catch (err) {
-      if (err instanceof DomainRuleViolationError) {
-        throw new BadRequestException(err.message)
-      }
-      throw err
-    }
+    todo.update(
+      updateTodoDto.title,
+      updateTodoDto.description,
+      updateTodoDto.isCompleted,
+    )
 
     return await this.todoRepository.update(id, todo)
   }

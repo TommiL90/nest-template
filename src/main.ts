@@ -5,6 +5,7 @@ import {
   NestFastifyApplication,
 } from '@nestjs/platform-fastify'
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger'
+import { DomainRuleViolationFilter } from '@/shared/filters/domain-rule-violation.filter'
 import { AppModule } from './app.module'
 
 async function bootstrap() {
@@ -21,6 +22,7 @@ async function bootstrap() {
       transformOptions: { groups: ['transform'] },
     }),
   )
+  app.useGlobalFilters(new DomainRuleViolationFilter())
 
   const config = new DocumentBuilder()
     .setTitle('Nest Template API')
