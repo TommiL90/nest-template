@@ -24,6 +24,11 @@ export class Todo extends Entity<TodoProps> {
     return this.props.description
   }
 
+  set description(description: string | undefined) {
+    this.props.description = description
+    this.touch()
+  }
+
   get isCompleted(): boolean {
     return this.props.isCompleted
   }
