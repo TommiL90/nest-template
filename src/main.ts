@@ -1,4 +1,4 @@
-import { ValidationPipe } from '@nestjs/common'
+import { Logger, ValidationPipe } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
 import {
   FastifyAdapter,
@@ -11,8 +11,31 @@ async function bootstrap() {
     AppModule,
     new FastifyAdapter(),
   )
-  app.useGlobalPipes(new ValidationPipe())
-  await app.listen(process.env.PORT ?? 3000, '0.0.0.0')
+
+  app.setGlobalPrefix('api')
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,
+      transform: true,
+      transformOptions: { groups: ['transform'] },
+    }),
+  )
+
+  const port = process.env.PORT ?? 3000
+  await app.listen(port, '0.0.0.0')
+
+  const logger = new Logger('Bootstrap')
+  logger.log(`App is ready and listening on port ${port} 🚀`)
 }
 
-bootstrap()
+bootstrap().catch(handleError)
+
+function handleError(error: unknown) {
+  // eslint-disable-next-line no-console
+  console.error(error)
+  // eslint-disable-next-line unicorn/no-process-exit
+  process.exit(1)
+}
+
+process.on('uncaughtException', handleError)
+process.on('unhandledRejection', handleError)
