@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common'
-import { Todo } from '../../domain/entities/todo.entity'
-import { ITodoRepository } from '../../domain/repositories/todo.repository.interface'
+import { Todo } from '@/todos/domain/entities/todo.entity'
+import { ITodoRepository } from '@/todos/domain/repositories/todo.repository.interface'
 
 @Injectable()
 export class InMemoryTodoRepository implements ITodoRepository {

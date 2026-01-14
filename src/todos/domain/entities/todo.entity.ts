@@ -94,6 +94,31 @@ export class Todo extends Entity<TodoProps> {
     return isCompleted ? this.complete() : this.uncomplete()
   }
 
+  static create(
+    props: Optional<TodoProps, 'createdAt' | 'isCompleted' | 'updatedAt'>,
+    id?: UniqueEntityId,
+  ): Todo {
+    // Validar título
+    if (!props.title || props.title.trim().length === 0) {
+      throw new Error('Title is required and cannot be empty')
+    }
+
+    const now = new Date()
+    const todo = new Todo(
+      {
+        ...props,
+        title: props.title.trim(),
+        description: props.description?.trim(),
+        isCompleted: props.isCompleted ?? false,
+        createdAt: now,
+        updatedAt: undefined,
+      },
+      id?.toString(),
+    )
+
+    return todo
+  }
+
   /**
    * Actualiza la tarea aplicando solo los campos definidos (útil para PATCH)
    */
@@ -125,30 +150,5 @@ export class Todo extends Entity<TodoProps> {
     if (changed) {
       this.touch()
     }
-  }
-
-  static create(
-    props: Optional<TodoProps, 'createdAt' | 'isCompleted' | 'updatedAt'>,
-    id?: UniqueEntityId,
-  ): Todo {
-    // Validar título
-    if (!props.title || props.title.trim().length === 0) {
-      throw new Error('Title is required and cannot be empty')
-    }
-
-    const now = new Date()
-    const todo = new Todo(
-      {
-        ...props,
-        title: props.title.trim(),
-        description: props.description?.trim(),
-        isCompleted: props.isCompleted ?? false,
-        createdAt: now,
-        updatedAt: undefined,
-      },
-      id?.toString(),
-    )
-
-    return todo
   }
 }

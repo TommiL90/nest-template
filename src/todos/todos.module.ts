@@ -6,7 +6,7 @@ import { GetTodosUseCase } from './application/use-cases/get-todos.use-case'
 import { UpdateTodoUseCase } from './application/use-cases/update-todo.use-case'
 import { ITodoRepository } from './domain/repositories/todo.repository.interface'
 import { TodosController } from './infrastructure/http/todos.controller'
-import { InMemoryTodoRepository } from './infrastructure/persistence/in-memory-todo.repository'
+import { NotImplementedTodoRepository } from './infrastructure/persistence/not-implemented-todo.repository'
 
 @Module({
   controllers: [TodosController],
@@ -18,7 +18,7 @@ import { InMemoryTodoRepository } from './infrastructure/persistence/in-memory-t
     DeleteTodoUseCase,
     {
       provide: ITodoRepository,
-      useClass: InMemoryTodoRepository,
+      useClass: NotImplementedTodoRepository,
     },
   ],
 })
