@@ -91,7 +91,7 @@
         "noUnsafeNegation": "error",
         "noUselessRegexBackrefs": "error",
         "noWith": "error",
-        "useAwait": "error",
+        "useAwait": "off",
         "useGetterReturn": "error",
         "useNamespaceKeyword": "error"
       }
@@ -99,6 +99,9 @@
     "includes": ["**"]
   },
   "javascript": {
+    "parser": {
+      "unsafeParameterDecoratorsEnabled": true
+    },
     "formatter": {
       "jsxQuoteStyle": "double",
       "quoteProperties": "asNeeded",
