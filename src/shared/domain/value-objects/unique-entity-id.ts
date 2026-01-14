@@ -1,5 +1,3 @@
-
-
 export class UniqueEntityId {
   private value: string
 

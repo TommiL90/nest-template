@@ -1,19 +1,23 @@
 import { Entity } from '@/shared/domain/entities/entity'
+import { Optional } from '@/shared/domain/types/optional'
+import { UniqueEntityId } from '@/shared/domain/value-objects/unique-entity-id'
 
 export interface TodoProps {
   title: string
   description?: string
   isCompleted: boolean
   createdAt: Date
+  updatedAt?: Date
 }
 
 export class Todo extends Entity<TodoProps> {
-  private constructor(props: TodoProps, id?: string) {
-    super(props, id)
-  }
-
   get title(): string {
     return this.props.title
+  }
+
+  set title(title: string) {
+    this.props.title = title
+    this.touch()
   }
 
   get description(): string | undefined {
@@ -24,15 +28,37 @@ export class Todo extends Entity<TodoProps> {
     return this.props.isCompleted
   }
 
+  set isCompleted(isCompleted: boolean) {
+    this.props.isCompleted = isCompleted
+    this.touch()
+  }
+
   get createdAt(): Date {
     return this.props.createdAt
   }
 
-  public update(props: Partial<TodoProps>): void {
-    Object.assign(this.props, props)
+  get updatedAt(): Date | undefined {
+    return this.props.updatedAt
   }
 
-  static create(props: TodoProps, id?: string): Todo {
-    return new Todo(props, id)
+  private touch() {
+    this.props.updatedAt = new Date()
+  }
+
+  static create(
+    props: Optional<TodoProps, 'createdAt' | 'isCompleted'>,
+    id?: UniqueEntityId,
+  ): Todo {
+    const todo = new Todo(
+      {
+        ...props,
+        isCompleted: props.isCompleted ?? false,
+        createdAt: props.createdAt ?? new Date(),
+        updatedAt: props.updatedAt ?? new Date(),
+      },
+      id?.toString(), // Pasamos el string al constructor de Entity
+    )
+
+    return todo
   }
 }

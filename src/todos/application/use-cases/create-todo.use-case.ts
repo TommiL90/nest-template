@@ -14,8 +14,6 @@ export class CreateTodoUseCase {
     const todo = Todo.create({
       title: createTodoDto.title,
       description: createTodoDto.description,
-      isCompleted: false,
-      createdAt: new Date(),
     })
     return await this.todoRepository.save(todo)
   }
