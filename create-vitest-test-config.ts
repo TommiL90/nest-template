@@ -1,5 +1,4 @@
 import { loadEnv } from 'vite'
-// import type { InlineConfig } from 'vitest/config'
 
 export const createVitestTestConfig = (testingType: string): any => {
   return {
@@ -8,6 +7,7 @@ export const createVitestTestConfig = (testingType: string): any => {
     isolate: false,
     passWithNoTests: true,
     include: [`tests/${testingType}/**/*.test.ts`],
+    setupFiles: testingType === 'e2e' ? ['setup-e2e.ts'] : undefined,
     env: loadEnv('test', process.cwd(), '') as Record<string, string>,
     coverage: {
       provider: 'v8',
