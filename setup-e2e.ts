@@ -47,10 +47,14 @@ beforeAll(async () => {
   // await redis.flushdb()
 
   execSync('pnpm prisma migrate deploy')
+  console.log('Created schema:', schemaId)
+  console.log('Database URL:', databaseURL)
 })
 
 afterAll(async () => {
+  console.log('Dropping schema:', schemaId)
   await prisma.$executeRawUnsafe(`DROP SCHEMA IF EXISTS "${schemaId}" CASCADE`)
   await prisma.$disconnect()
   // await redis.quit()
+  console.log('Closed database connection')
 })

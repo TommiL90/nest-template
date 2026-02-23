@@ -20,7 +20,9 @@ describe('Todo entity', () => {
     expect(todo.description).toBe('My description')
     expect(todo.isCompleted).toBe(false)
     expect(todo.createdAt.toISOString()).toBe('2025-01-01T00:00:00.000Z')
-    expect(todo.updatedAt).toBeUndefined()
+    // updatedAt se establece al crear con el mismo valor que createdAt
+    expect(todo.updatedAt).toBeDefined()
+    expect(todo.updatedAt?.toISOString()).toBe('2025-01-01T00:00:00.000Z')
   })
 
   it('accepts an explicit id', () => {
@@ -38,16 +40,19 @@ describe('Todo entity', () => {
     )
   })
 
-  it('does not set updatedAt when nothing changes', () => {
+  it('does not update updatedAt when nothing changes', () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date('2025-01-01T00:00:00.000Z'))
 
     const todo = Todo.create({ title: 'Title' })
+    const initialUpdatedAt = todo.updatedAt
     vi.setSystemTime(new Date('2025-01-01T00:10:00.000Z'))
 
     todo.update('Title', undefined, undefined)
 
-    expect(todo.updatedAt).toBeUndefined()
+    // updatedAt no cambia porque no hubo cambios reales
+    expect(todo.updatedAt).toBe(initialUpdatedAt)
+    expect(todo.updatedAt?.toISOString()).toBe('2025-01-01T00:00:00.000Z')
   })
 
   it('touches updatedAt when title changes', () => {

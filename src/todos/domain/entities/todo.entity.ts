@@ -32,6 +32,17 @@ export class Todo extends Entity<TodoProps> {
     return this.props.updatedAt
   }
 
+  toJSON() {
+    return {
+      id: this.id.toValue(),
+      title: this.title,
+      description: this.description ?? undefined,
+      isCompleted: this.isCompleted,
+      createdAt: this.createdAt,
+      updatedAt: this.updatedAt ?? undefined,
+    }
+  }
+
   private touch() {
     this.props.updatedAt = new Date()
   }
@@ -64,7 +75,7 @@ export class Todo extends Entity<TodoProps> {
       )
     }
     if (!title || title.trim().length === 0) {
-      throw new Error('Title cannot be empty')
+      throw new DomainRuleViolationError('Title cannot be empty')
     }
     const next = title.trim()
     if (this.props.title === next) return false
@@ -98,9 +109,24 @@ export class Todo extends Entity<TodoProps> {
     props: Optional<TodoProps, 'createdAt' | 'isCompleted' | 'updatedAt'>,
     id?: UniqueEntityId,
   ): Todo {
+    // Validar que title sea string
+    if (typeof props.title !== 'string') {
+      throw new DomainRuleViolationError('Title must be a string')
+    }
+
     // Validar título
     if (!props.title || props.title.trim().length === 0) {
-      throw new Error('Title is required and cannot be empty')
+      throw new DomainRuleViolationError(
+        'Title is required and cannot be empty',
+      )
+    }
+
+    // Validar que description sea string si está presente
+    if (
+      props.description !== undefined &&
+      typeof props.description !== 'string'
+    ) {
+      throw new DomainRuleViolationError('Description must be a string')
     }
 
     const now = new Date()
@@ -111,7 +137,7 @@ export class Todo extends Entity<TodoProps> {
         description: props.description?.trim(),
         isCompleted: props.isCompleted ?? false,
         createdAt: now,
-        updatedAt: undefined,
+        updatedAt: now,
       },
       id?.toString(),
     )
